@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  zyt_copilot_service:
+    image: 192.168.1.243/develop/algorithm/zhiyitong-zyt_copilot_service-develop:b8629559
+    restart: always
+
+    ports:
+     - "8918:8918"
+    working_dir: /app/zyt_copilot_service
+    volumes:
+    #  - ./log:/app/zyt_copilot_service/log
+    #  - ./config:/app/zyt_copilot_service/config
+    #  - /home/qizhen/chatglm/zyt_assistant/data:/app/zyt_copilot_service/data
+     - /home/qizhen/pre_models/BAAI/bge-large-zh-v1.5:/app/zyt_copilot_service/embedding_model/bge-large-zh-v1.5
+     - ./:/app/zyt_copilot_service
+    command:
+     - python main.py
